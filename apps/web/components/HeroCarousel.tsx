@@ -1,116 +1,89 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from '../lib/i18n-client';
 
-const heroImages = [
-  'https://images.pexels.com/photos/67102/pexels-photo-67102.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
-  'https://images.pexels.com/photos/266688/pexels-photo-266688.jpeg',
-  'https://images.pexels.com/photos/3217852/pexels-photo-3217852.jpeg',
-];
-
+/**
+ * Hero Section Component
+ * BORBÓR water brand hero section with blue background, water bubbles, and modern design
+ * Fully responsive - large image for desktop, optimized for mobile
+ */
 export function HeroCarousel() {
   const router = useRouter();
-  const [currentIndex, setCurrentIndex] = useState(0);
   const { t } = useTranslation();
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % heroImages.length);
-    }, 5000); // Change image every 5 seconds
-
-    return () => clearInterval(interval);
-  }, []); // Auto-advance every 5 seconds
-
-  const goToSlide = (index: number) => {
-    setCurrentIndex(index);
-  };
-
-  const goToPrevious = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === 0 ? heroImages.length - 1 : prevIndex - 1
-    );
-  };
-
-  const goToNext = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === heroImages.length - 1 ? 0 : prevIndex + 1
-    );
-  };
 
   const handleShopNow = () => {
     router.push('/products');
   };
 
-  const handleBrowseCategories = () => {
-    router.push('/categories');
+  const handleLearnMore = () => {
+    router.push('/about');
   };
 
   return (
-    <div className="relative w-full h-[500px] md:h-[600px] lg:h-[700px] overflow-hidden">
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent z-10" />
-      
-      {/* Images */}
-      <div className="relative w-full h-full">
-        {heroImages.map((image, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-              index === currentIndex ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            <Image
-              src={image}
-              alt={`Hero image ${index + 1}`}
-              fill
-              className="object-cover"
-              priority={index === 0}
-              unoptimized
-            />
-          </div>
-        ))}
+    <div className="relative w-full h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px] overflow-hidden bg-[#4A90E2]">
+      {/* Water Bubbles Background Pattern */}
+      <div className="absolute inset-0 opacity-30">
+        {/* Large bubbles for desktop */}
+        <div className="hidden md:block">
+          <div className="absolute top-20 left-10 w-32 h-32 rounded-full bg-white/20 blur-xl animate-pulse"></div>
+          <div className="absolute top-40 right-20 w-40 h-40 rounded-full bg-white/15 blur-xl animate-pulse delay-300"></div>
+          <div className="absolute bottom-32 left-1/4 w-36 h-36 rounded-full bg-white/25 blur-xl animate-pulse delay-700"></div>
+          <div className="absolute bottom-20 right-1/3 w-28 h-28 rounded-full bg-white/20 blur-xl animate-pulse delay-1000"></div>
+          <div className="absolute top-1/2 left-1/2 w-44 h-44 rounded-full bg-white/10 blur-xl animate-pulse delay-500"></div>
+        </div>
+        {/* Smaller bubbles for mobile */}
+        <div className="md:hidden">
+          <div className="absolute top-16 left-4 w-20 h-20 rounded-full bg-white/20 blur-lg animate-pulse"></div>
+          <div className="absolute top-32 right-8 w-24 h-24 rounded-full bg-white/15 blur-lg animate-pulse delay-300"></div>
+          <div className="absolute bottom-24 left-1/4 w-22 h-22 rounded-full bg-white/25 blur-lg animate-pulse delay-700"></div>
+          <div className="absolute bottom-16 right-1/3 w-18 h-18 rounded-full bg-white/20 blur-lg animate-pulse delay-1000"></div>
+        </div>
       </div>
 
-      {/* Overlay Content - Text and Buttons */}
-      <div className="absolute inset-0 flex flex-col items-start justify-center z-20 px-4 sm:px-6 md:px-12 lg:px-20 xl:px-32 pointer-events-none">
-        <div className="text-left pointer-events-auto max-w-2xl">
-          {/* Background overlay for better text readability */}
-          <div className="bg-white/5 backdrop-blur-md rounded-2xl p-8 md:p-10 lg:p-12 shadow-2xl border border-white/5">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 mb-6 leading-tight">
-              {t('home.hero_title')}
-            </h1>
-            <p className="text-lg md:text-xl lg:text-2xl text-gray-700 mb-8 leading-relaxed">
-              {t('home.hero_subtitle')}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={handleShopNow}
-                className="px-10 py-4 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-all font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-              >
-                {t('home.hero_button_products')}
-              </button>
-              <button
-                onClick={handleBrowseCategories}
-                className="px-10 py-4 bg-white text-gray-900 border-2 border-gray-900 rounded-lg hover:bg-gray-50 transition-all font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-              >
-                {t('home.hero_button_view_more')}
-              </button>
-            </div>
+      {/* Content */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center z-20 px-4 sm:px-6 md:px-12 lg:px-20 xl:px-32">
+        <div className="text-center max-w-4xl">
+          {/* Small label above title */}
+          <div className="mb-4 md:mb-6">
+            <span className="inline-block px-4 py-1.5 bg-[#6BA3E8] text-white text-xs md:text-sm font-medium uppercase tracking-wider rounded">
+              {t('home.hero_experience_purity')}
+            </span>
+          </div>
+
+          {/* Main Title */}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 mb-3 md:mb-4 leading-tight">
+            {t('home.hero_title_line1')}{' '}
+            <span className="text-[#6BA3E8]">{t('home.hero_title_line2')}</span>
+          </h1>
+
+          {/* Subtitle */}
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-800 mb-6 md:mb-8 font-medium">
+            {t('home.hero_subtitle')}
+          </p>
+
+          {/* Buttons */}
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center">
+            <button
+              onClick={handleShopNow}
+              className="w-full sm:w-auto px-8 md:px-10 py-3 md:py-4 bg-[#6BA3E8] text-white rounded-lg hover:bg-[#5A93D8] transition-all font-semibold text-sm md:text-base shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+            >
+              {t('home.hero_button_shop_now')}
+            </button>
+            <button
+              onClick={handleLearnMore}
+              className="w-full sm:w-auto px-8 md:px-10 py-3 md:py-4 bg-white text-[#4A90E2] border-2 border-[#4A90E2] rounded-lg hover:bg-gray-50 transition-all font-semibold text-sm md:text-base shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+            >
+              {t('home.hero_button_learn_more')}
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Navigation Arrows */}
-      <button
-        onClick={goToPrevious}
-        className="absolute left-6 md:left-8 top-1/2 transform -translate-y-1/2 bg-white/50 hover:bg-white/70 text-gray-900 p-2 md:p-3 rounded-full shadow-lg transition-all z-30 cursor-pointer hover:scale-110"
-        aria-label="Previous image"
-      >
+      {/* Scroll Down Arrow */}
+      <div className="absolute bottom-6 md:bottom-8 left-1/2 transform -translate-x-1/2 z-30 animate-bounce">
         <svg
-          className="w-4 h-4 md:w-6 md:h-6"
+          className="w-6 h-6 md:w-8 md:h-8 text-white"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -119,45 +92,9 @@ export function HeroCarousel() {
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeWidth={2.5}
-            d="M15 19l-7-7 7-7"
+            d="M19 14l-7 7m0 0l-7-7m7 7V3"
           />
         </svg>
-      </button>
-
-      <button
-        onClick={goToNext}
-        className="absolute right-6 md:right-8 top-1/2 transform -translate-y-1/2 bg-white/50 hover:bg-white/70 text-gray-900 p-2 md:p-3 rounded-full shadow-lg transition-all z-30 cursor-pointer hover:scale-110"
-        aria-label="Next image"
-      >
-        <svg
-          className="w-4 h-4 md:w-6 md:h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2.5}
-            d="M9 5l7 7-7 7"
-          />
-        </svg>
-      </button>
-
-      {/* Dots Indicator */}
-      <div className="absolute bottom-6 md:bottom-8 left-1/2 transform -translate-x-1/2 flex gap-3 z-30">
-        {heroImages.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => goToSlide(index)}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              index === currentIndex
-                ? 'bg-white w-10'
-                : 'bg-white/50 hover:bg-white/75 w-2'
-            }`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
       </div>
     </div>
   );

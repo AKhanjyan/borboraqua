@@ -1,8 +1,10 @@
 {
-  "hero_title": "Welcome to Shop",
-  "hero_subtitle": "Discover amazing products and exclusive deals. Shop the latest trends and find everything you need in one place.",
-  "hero_button_products": "PRODUCTS",
-  "hero_button_view_more": "VIEW MORE",
+  "hero_experience_purity": "EXPERIENCE PURITY",
+  "hero_title_line1": "YOUR DAILY DOSE OF",
+  "hero_title_line2": "FRESHNESS",
+  "hero_subtitle": "Natural spring water.",
+  "hero_button_shop_now": "Shop Now",
+  "hero_button_learn_more": "Learn More",
   "features_title": "We Provide High Quality Goods",
   "features_subtitle": "A client that's unhappy for a reason is a problem, a client that's unhappy though he or her can't",
   "feature_fast_delivery_title": "Fast Delivery",
@@ -12,15 +14,39 @@
   "feature_free_return_title": "Free Return",
   "feature_free_return_description": "True enough, but that's not all that it takes to get things back on track out there for a text.",
   "featured_products": {
-    "title": "Featured Products",
-    "subtitle": "Three quick picks: New arrivals, Bestsellers, and Featured picks",
+    "title": "FEATURED PRODUCTS",
+    "subtitle": "Premium water designed for modern living.",
     "tab_new": "NEW",
     "tab_bestseller": "BESTSELLER",
     "tab_featured": "FEATURED",
+    "view_all": "View All Products",
     "ariaShowProducts": "Show {label} products",
     "errorLoading": "Failed to load products",
     "tryAgain": "Try Again",
     "noProducts": "No products available in this category."
+  },
+  "water_energy": {
+    "title": "WATER ENERGY",
+    "subtitle": "Where purity meets innovation in perfect motion.",
+    "card1_percent": "98%",
+    "card1_text": "PURE SPRING WATER FROM ARMENIA",
+    "card2_title": "NATURE'S PERFECTION",
+    "card2_text": "Pure moments in time",
+    "card3_percent": "100%",
+    "card3_text": "BALANCED HYDRATION EVERY DAY"
+  },
+  "why_choose_us": {
+    "title": "WHY CHOOSE US",
+    "card1_title": "NON-CARBONATED",
+    "card1_description": "Borbor Aqua does not infuse carbon dioxide in any of its bottled water.",
+    "card2_title": "RICH IN MINERALS",
+    "card2_description": "Rich in Natural Minerals that provide valuable health benefits.",
+    "card3_title": "NO ARTIFICIAL INGREDIENTS",
+    "card3_description": "Borbor Aqua does not include any artificial ingredients in its bottled water."
+  },
+  "trusted_by": {
+    "title": "TRUSTED BY",
+    "subtitle": "INDUSTRY LEADING PARTNERS"
   }
 }
 
